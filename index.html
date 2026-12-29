@@ -406,8 +406,7 @@
 <label for="participantCode" class="block text-sm muted">参加コード</label>
 <input id="participantCode" maxlength="50" type="password" placeholder="参加コードを入力してください">
 
-<label for="player" class="block text-sm muted">プレイヤーニックネーム</label>
-<input id="player" maxlength="20" placeholder="ニックネームを入力してください">
+
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       <button class="btn" id="start">✦ 1個ずつ開ける（10連）</button>
       <button class="btn burst" id="startAll">⚡ 10連を一気に引く！</button>
@@ -624,18 +623,10 @@ function initLineup() {
 
 
 
-function getPlayerName() {
-  const name = $("player").value.trim();
-  if (!name) {
-    alert("ニックネームを入力してください");
-    return null;
-  }
-  return name;
-}
+
 
 async function startGame() {
-  const name = getPlayerName();
-  if (!name) return;
+  
 
   const participantId = $("participantId").value.trim();
   const participantCode = $("participantCode").value.trim();
@@ -678,7 +669,7 @@ async function startGame() {
       return;
     }
 
-    player = data.name || name;
+        player = data.name;
     index = 0;
 
     $("entry").classList.add("hidden");
@@ -695,8 +686,7 @@ async function startGame() {
 }
 
 async function startAllAtOnce() {
-   const name = getPlayerName();
-  if (!name) return;
+  
   if (locked) return;
   locked = true;
 
@@ -744,7 +734,7 @@ async function startAllAtOnce() {
       return;
     }
 
-    player = data.name || name;
+        player = data.name;
 
   } catch (error) {
     alert("通信に失敗しました。時間をおいて再度お試しください。");
